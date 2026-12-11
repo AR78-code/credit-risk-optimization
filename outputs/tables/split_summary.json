@@ -1,0 +1,24 @@
+{
+  "mode": "full",
+  "n_rows_used": 307511,
+  "sizes": {
+    "train": {
+      "n": 138379,
+      "positives": 11171
+    },
+    "tune": {
+      "n": 46127,
+      "positives": 3724
+    },
+    "policy": {
+      "n": 61502,
+      "positives": 4965
+    },
+    "test": {
+      "n": 61503,
+      "positives": null
+    }
+  },
+  "n_folds": 5,
+  "seed": 42
+}

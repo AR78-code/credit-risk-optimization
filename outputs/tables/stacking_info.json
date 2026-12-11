@@ -1,0 +1,37 @@
+{
+  "base_models": [
+    "lr_l2",
+    "rf",
+    "lgbm"
+  ],
+  "family_choice": {
+    "logreg": "lr_l2",
+    "rf": "rf",
+    "lgbm": "lgbm"
+  },
+  "meta_alpha": 1,
+  "meta_alpha_cv_ap": {
+    "0.01": 0.24565272137456104,
+    "0.1": 0.24565343505692866,
+    "1": 0.24567549742624487,
+    "10": 0.2456479873569417,
+    "100": 0.24542940210682523,
+    "1000": 0.24382236063610652,
+    "10000": 0.24243965693718547
+  },
+  "meta_coef_logodds": [
+    0.041397606153911366,
+    0.15758645247342243,
+    0.8773153673229541
+  ],
+  "meta_intercept": 0.17363661461449748,
+  "best_single_base": "lgbm",
+  "selected_model": "lgbm",
+  "selection_rule": "max train-OOF Average Precision",
+  "stack_minus_best_single_ap_policy": {
+    "estimate": -0.00033153407846966965,
+    "ci_low": -0.0008731386712926593,
+    "ci_high": 0.00016651885042506305,
+    "boot_std": 0.00026609984877679305
+  }
+}

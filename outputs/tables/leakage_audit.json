@@ -1,0 +1,16 @@
+{
+  "partitions_disjoint": true,
+  "ids_unique": true,
+  "each_train_row_in_exactly_one_fold": true,
+  "oof_complete_for_all_variants": true,
+  "sealed_test_predictions_unlabelled": true,
+  "selection_frozen_before_test_evaluation": true,
+  "thresholds_selected_on": "policy partition (cross-fitted calibrated probabilities)",
+  "final_model": "lgbm",
+  "tuning_partition_size": 46127,
+  "id_and_target_not_features": true,
+  "engineered_features_present": true,
+  "max_univariate_auc": 0.6550687808985198,
+  "max_univariate_auc_feature": "EXT_SOURCE_2",
+  "no_single_feature_near_perfect": true
+}

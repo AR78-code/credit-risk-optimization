@@ -1,0 +1,29 @@
+{
+  "logreg_l2": {
+    "penalty": "l2",
+    "max_iter": 1000,
+    "alpha": 100
+  },
+  "logreg_l1": {
+    "penalty": "l1",
+    "max_iter": 1000,
+    "alpha": 30
+  },
+  "rf": {
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_samples": 0.5,
+    "min_samples_leaf": 50,
+    "n_estimators": 500
+  },
+  "lgbm": {
+    "subsample_freq": 1,
+    "colsample_bytree": 0.1,
+    "learning_rate": 0.05,
+    "min_child_samples": 300,
+    "num_leaves": 7,
+    "reg_alpha": 1,
+    "reg_lambda": 10,
+    "subsample": 0.9
+  }
+}

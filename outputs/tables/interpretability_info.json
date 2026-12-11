@@ -1,0 +1,9 @@
+{
+  "explained_model": "lgbm: mean of 5 fold LightGBM models",
+  "output_space": "raw log-odds (before probability averaging, stacking, calibration)",
+  "n_rows_explained": 5000,
+  "rows_source": "random subset of held-out test",
+  "additivity_max_abs_error": 1.1546319456101628e-14,
+  "l1_nonzero_coefs": 106,
+  "l1_total_coefs": 312
+}

@@ -1,0 +1,172 @@
+[14:47:31] === Run start: mode=full config=configs/full.yaml ===
+[14:47:32] Data: 307511 rows; partitions train=138379, tune=46127, policy=61502, test=61503
+[14:47:42] EDA done: positive rate 0.0807
+[14:47:42] Tuning logreg_l2 on tune partition (n=46127, 3-fold CV, metric=AP)
+[14:47:46]   [logreg 1/5] {'alpha': 1} -> AP 0.2158
+[14:47:50]   [logreg 2/5] {'alpha': 10} -> AP 0.2174
+[14:47:53]   [logreg 3/5] {'alpha': 100} -> AP 0.2192
+[14:47:55]   [logreg 4/5] {'alpha': 1000} -> AP 0.2170
+[14:47:58]   [logreg 5/5] {'alpha': 10000} -> AP 0.1949
+[14:47:58] Tuning logreg_l1 on tune partition (n=46127, 3-fold CV, metric=AP)
+[14:48:25]   [logreg 1/5] {'alpha': 3} -> AP 0.2184
+[14:48:32]   [logreg 2/5] {'alpha': 10} -> AP 0.2194
+[14:48:38]   [logreg 3/5] {'alpha': 30} -> AP 0.2195
+[14:48:42]   [logreg 4/5] {'alpha': 100} -> AP 0.2135
+[14:48:45]   [logreg 5/5] {'alpha': 300} -> AP 0.1980
+[14:48:45] Tuning rf on tune partition (n=46127, 3-fold CV, metric=AP)
+[14:48:55]   [rf 1/10] {'max_depth': 12, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 100, 'n_estimators': 500} -> AP 0.2111
+[14:49:03]   [rf 2/10] {'max_depth': 12, 'max_features': 'sqrt', 'max_samples': None, 'min_samples_leaf': 20, 'n_estimators': 200} -> AP 0.2133
+[14:49:10]   [rf 3/10] {'max_depth': 12, 'max_features': 0.15, 'max_samples': 0.5, 'min_samples_leaf': 50, 'n_estimators': 200} -> AP 0.2138
+[14:49:15]   [rf 4/10] {'max_depth': 20, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 100, 'n_estimators': 200} -> AP 0.2118
+[14:49:24]   [rf 5/10] {'max_depth': 20, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 100, 'n_estimators': 500} -> AP 0.2110
+[14:49:38]   [rf 6/10] {'max_depth': 20, 'max_features': 0.15, 'max_samples': None, 'min_samples_leaf': 20, 'n_estimators': 200} -> AP 0.2111
+[14:49:45]   [rf 7/10] {'max_depth': None, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 20, 'n_estimators': 200} -> AP 0.2121
+[14:50:01]   [rf 8/10] {'max_depth': None, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 20, 'n_estimators': 500} -> AP 0.2138
+[14:50:08]   [rf 9/10] {'max_depth': None, 'max_features': 'sqrt', 'max_samples': None, 'min_samples_leaf': 100, 'n_estimators': 200} -> AP 0.2124
+[14:50:21]   [rf 10/10] {'max_depth': None, 'max_features': 0.15, 'max_samples': None, 'min_samples_leaf': 50, 'n_estimators': 200} -> AP 0.2134
+[14:50:21] Tuning lgbm on tune partition (n=46127, 3-fold CV, metric=AP)
+[14:50:31]   [lgbm 1/20] {'colsample_bytree': 0.3, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 15, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2287
+[14:50:43]   [lgbm 2/20] {'colsample_bytree': 0.3, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 0, 'reg_lambda': 0, 'subsample': 1.0} -> AP 0.2250
+[14:50:56]   [lgbm 3/20] {'colsample_bytree': 0.3, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 1, 'reg_lambda': 0, 'subsample': 0.9} -> AP 0.2252
+[14:51:04]   [lgbm 4/20] {'colsample_bytree': 0.3, 'learning_rate': 0.05, 'min_child_samples': 20, 'num_leaves': 31, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2211
+[14:51:11]   [lgbm 5/20] {'colsample_bytree': 0.3, 'learning_rate': 0.05, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 0, 'reg_lambda': 1, 'subsample': 0.7} -> AP 0.2248
+[14:51:23]   [lgbm 6/20] {'colsample_bytree': 0.5, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 1, 'reg_lambda': 1, 'subsample': 0.7} -> AP 0.2247
+[14:51:39]   [lgbm 7/20] {'colsample_bytree': 0.5, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 63, 'reg_alpha': 0, 'reg_lambda': 0, 'subsample': 1.0} -> AP 0.2206
+[14:51:45]   [lgbm 8/20] {'colsample_bytree': 0.5, 'learning_rate': 0.05, 'min_child_samples': 20, 'num_leaves': 15, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 1.0} -> AP 0.2229
+[14:51:56]   [lgbm 9/20] {'colsample_bytree': 0.5, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 63, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 1.0} -> AP 0.2207
+[14:52:01]   [lgbm 10/20] {'colsample_bytree': 0.5, 'learning_rate': 0.05, 'min_child_samples': 300, 'num_leaves': 15, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2243
+[14:52:05]   [lgbm 11/20] {'colsample_bytree': 0.5, 'learning_rate': 0.1, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2206
+[14:52:17]   [lgbm 12/20] {'colsample_bytree': 0.8, 'learning_rate': 0.02, 'min_child_samples': 20, 'num_leaves': 63, 'reg_alpha': 0, 'reg_lambda': 0, 'subsample': 0.7} -> AP 0.2140
+[14:52:26]   [lgbm 13/20] {'colsample_bytree': 0.8, 'learning_rate': 0.02, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2233
+[14:52:39]   [lgbm 14/20] {'colsample_bytree': 0.8, 'learning_rate': 0.02, 'min_child_samples': 100, 'num_leaves': 63, 'reg_alpha': 0, 'reg_lambda': 1, 'subsample': 1.0} -> AP 0.2152
+[14:52:48]   [lgbm 15/20] {'colsample_bytree': 0.8, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2232
+[14:52:58]   [lgbm 16/20] {'colsample_bytree': 0.8, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2236
+[14:53:03]   [lgbm 17/20] {'colsample_bytree': 0.8, 'learning_rate': 0.05, 'min_child_samples': 20, 'num_leaves': 15, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 1.0} -> AP 0.2225
+[14:53:09]   [lgbm 18/20] {'colsample_bytree': 0.8, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 31, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 1.0} -> AP 0.2198
+[14:53:17]   [lgbm 19/20] {'colsample_bytree': 0.8, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 63, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2163
+[14:53:20]   [lgbm 20/20] {'colsample_bytree': 0.8, 'learning_rate': 0.1, 'min_child_samples': 300, 'num_leaves': 15, 'reg_alpha': 1, 'reg_lambda': 0, 'subsample': 0.9} -> AP 0.2207
+[14:53:20] OOF training lr_standard (logreg, pos_weight=none, FE=True)
+[14:53:44]   lr_standard: OOF AP 0.2278, AUC 0.7474, fit 20s total
+[14:53:44] OOF training lr_l1 (logreg, pos_weight=none, FE=True)
+[14:55:58]   lr_l1: OOF AP 0.2272, AUC 0.7484, fit 129s total
+[14:55:58] OOF training lr_l2 (logreg, pos_weight=none, FE=True)
+[14:56:20]   lr_l2: OOF AP 0.2283, AUC 0.7485, fit 18s total
+[14:56:20] OOF training lr_l2_w3 (logreg, pos_weight=3.0, FE=True)
+[14:56:46]   lr_l2_w3: OOF AP 0.2281, AUC 0.7485, fit 21s total
+[14:56:46] OOF training lr_l2_balanced (logreg, pos_weight=balanced, FE=True)
+[14:57:10]   lr_l2_balanced: OOF AP 0.2268, AUC 0.7482, fit 19s total
+[14:57:10] OOF training lr_l2_noFE (logreg, pos_weight=none, FE=False)
+[14:57:31]   lr_l2_noFE: OOF AP 0.2242, AUC 0.7463, fit 17s total
+[14:57:31] OOF training rf (rf, pos_weight=none, FE=True)
+[14:59:29]   rf: OOF AP 0.2260, AUC 0.7447, fit 98s total
+[14:59:29] OOF training rf_w3 (rf, pos_weight=3.0, FE=True)
+[15:01:41]   rf_w3: OOF AP 0.2255, AUC 0.7476, fit 109s total
+[15:01:41] OOF training rf_balanced (rf, pos_weight=balanced, FE=True)
+[15:03:57]   rf_balanced: OOF AP 0.2203, AUC 0.7463, fit 111s total
+[15:03:57] OOF training lgbm (lgbm, pos_weight=none, FE=True)
+[15:05:01]   lgbm: OOF AP 0.2454, AUC 0.7606, fit 53s total
+[15:05:01] OOF training lgbm_w3 (lgbm, pos_weight=3.0, FE=True)
+[15:06:00]   lgbm_w3: OOF AP 0.2455, AUC 0.7604, fit 48s total
+[15:06:00] OOF training lgbm_balanced (lgbm, pos_weight=balanced, FE=True)
+[15:06:45]   lgbm_balanced: OOF AP 0.2436, AUC 0.7593, fit 37s total
+[15:06:45] OOF training lgbm_noFE (lgbm, pos_weight=none, FE=False)
+[15:07:41]   lgbm_noFE: OOF AP 0.2372, AUC 0.7548, fit 45s total
+[15:08:02] Stacking: bases=['lr_l2', 'rf', 'lgbm_w3'], meta alpha=1, selected final model = lgbm_w3
+[15:08:05] Calibration for lgbm_w3: selected platt (cross-fitted Brier 0.06751)
+[15:08:06] Selections frozen -> frozen_selection.json (test set not yet used)
+[15:09:34] Bootstrap (1000 stratified resamples) done
+[15:10:22] === Run complete in 22.9 min ===
+[15:11:04] === Run start: mode=full config=configs/full.yaml ===
+[15:11:05] Data: 307511 rows; partitions train=138379, tune=46127, policy=61502, test=61503
+[15:11:05] Tuning logreg_l2 on tune partition (n=46127, 3-fold CV, metric=AP)
+[15:11:08]   [logreg 1/5] {'alpha': 1} -> AP 0.2158
+[15:11:12]   [logreg 2/5] {'alpha': 10} -> AP 0.2174
+[15:11:15]   [logreg 3/5] {'alpha': 100} -> AP 0.2192
+[15:11:17]   [logreg 4/5] {'alpha': 1000} -> AP 0.2170
+[15:11:19]   [logreg 5/5] {'alpha': 10000} -> AP 0.1949
+[15:11:19] Tuning logreg_l1 on tune partition (n=46127, 3-fold CV, metric=AP)
+[15:11:45]   [logreg 1/5] {'alpha': 3} -> AP 0.2184
+[15:11:52]   [logreg 2/5] {'alpha': 10} -> AP 0.2194
+[15:11:58]   [logreg 3/5] {'alpha': 30} -> AP 0.2195
+[15:12:02]   [logreg 4/5] {'alpha': 100} -> AP 0.2135
+[15:12:04]   [logreg 5/5] {'alpha': 300} -> AP 0.1980
+[15:12:04] Tuning rf on tune partition (n=46127, 3-fold CV, metric=AP)
+[15:12:15]   [rf 1/10] {'max_depth': 12, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 50, 'n_estimators': 500} -> AP 0.2125
+[15:12:33]   [rf 2/10] {'max_depth': 12, 'max_features': 'sqrt', 'max_samples': None, 'min_samples_leaf': 5, 'n_estimators': 500} -> AP 0.2088
+[15:12:50]   [rf 3/10] {'max_depth': 12, 'max_features': 0.15, 'max_samples': 0.5, 'min_samples_leaf': 10, 'n_estimators': 500} -> AP 0.2107
+[15:13:00]   [rf 4/10] {'max_depth': 20, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 50, 'n_estimators': 500} -> AP 0.2132
+[15:13:14]   [rf 5/10] {'max_depth': 20, 'max_features': 0.15, 'max_samples': None, 'min_samples_leaf': 10, 'n_estimators': 200} -> AP 0.2103
+[15:13:29]   [rf 6/10] {'max_depth': None, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 5, 'n_estimators': 500} -> AP 0.2077
+[15:13:34]   [rf 7/10] {'max_depth': None, 'max_features': 'sqrt', 'max_samples': 0.5, 'min_samples_leaf': 20, 'n_estimators': 200} -> AP 0.2121
+[15:13:41]   [rf 8/10] {'max_depth': None, 'max_features': 'sqrt', 'max_samples': None, 'min_samples_leaf': 50, 'n_estimators': 200} -> AP 0.2124
+[15:13:55]   [rf 9/10] {'max_depth': None, 'max_features': 0.15, 'max_samples': None, 'min_samples_leaf': 10, 'n_estimators': 200} -> AP 0.2081
+[15:14:08]   [rf 10/10] {'max_depth': None, 'max_features': 0.15, 'max_samples': None, 'min_samples_leaf': 20, 'n_estimators': 200} -> AP 0.2119
+[15:14:08] Tuning lgbm on tune partition (n=46127, 3-fold CV, metric=AP)
+[15:14:17]   [lgbm 1/30] {'colsample_bytree': 0.1, 'learning_rate': 0.02, 'min_child_samples': 100, 'num_leaves': 7, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2279
+[15:14:29]   [lgbm 2/30] {'colsample_bytree': 0.1, 'learning_rate': 0.02, 'min_child_samples': 100, 'num_leaves': 7, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2283
+[15:14:40]   [lgbm 3/30] {'colsample_bytree': 0.1, 'learning_rate': 0.02, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 0, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2266
+[15:14:52]   [lgbm 4/30] {'colsample_bytree': 0.1, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 15, 'reg_alpha': 5, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2283
+[15:14:59]   [lgbm 5/30] {'colsample_bytree': 0.1, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 1, 'reg_lambda': 50, 'subsample': 0.9} -> AP 0.2256
+[15:15:04]   [lgbm 6/30] {'colsample_bytree': 0.1, 'learning_rate': 0.05, 'min_child_samples': 300, 'num_leaves': 7, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2283
+[15:15:16]   [lgbm 7/30] {'colsample_bytree': 0.2, 'learning_rate': 0.02, 'min_child_samples': 300, 'num_leaves': 7, 'reg_alpha': 5, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2268
+[15:15:26]   [lgbm 8/30] {'colsample_bytree': 0.2, 'learning_rate': 0.02, 'min_child_samples': 1000, 'num_leaves': 15, 'reg_alpha': 1, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2263
+[15:15:32]   [lgbm 9/30] {'colsample_bytree': 0.2, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2249
+[15:15:37]   [lgbm 10/30] {'colsample_bytree': 0.2, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 5, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2280
+[15:15:44]   [lgbm 11/30] {'colsample_bytree': 0.2, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 31, 'reg_alpha': 5, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2249
+[15:15:49]   [lgbm 12/30] {'colsample_bytree': 0.2, 'learning_rate': 0.05, 'min_child_samples': 300, 'num_leaves': 7, 'reg_alpha': 1, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2269
+[15:15:55]   [lgbm 13/30] {'colsample_bytree': 0.2, 'learning_rate': 0.05, 'min_child_samples': 1000, 'num_leaves': 31, 'reg_alpha': 5, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2241
+[15:16:11]   [lgbm 14/30] {'colsample_bytree': 0.3, 'learning_rate': 0.01, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 0, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2272
+[15:16:41]   [lgbm 15/30] {'colsample_bytree': 0.3, 'learning_rate': 0.01, 'min_child_samples': 100, 'num_leaves': 31, 'reg_alpha': 0, 'reg_lambda': 50, 'subsample': 0.9} -> AP 0.2257
+[15:17:05]   [lgbm 16/30] {'colsample_bytree': 0.3, 'learning_rate': 0.01, 'min_child_samples': 300, 'num_leaves': 15, 'reg_alpha': 5, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2278
+[15:17:15]   [lgbm 17/30] {'colsample_bytree': 0.3, 'learning_rate': 0.02, 'min_child_samples': 1000, 'num_leaves': 7, 'reg_alpha': 1, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2275
+[15:17:26]   [lgbm 18/30] {'colsample_bytree': 0.3, 'learning_rate': 0.02, 'min_child_samples': 1000, 'num_leaves': 7, 'reg_alpha': 5, 'reg_lambda': 1, 'subsample': 0.7} -> AP 0.2273
+[15:17:34]   [lgbm 19/30] {'colsample_bytree': 0.3, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 31, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2212
+[15:17:41]   [lgbm 20/30] {'colsample_bytree': 0.3, 'learning_rate': 0.05, 'min_child_samples': 300, 'num_leaves': 15, 'reg_alpha': 5, 'reg_lambda': 50, 'subsample': 0.7} -> AP 0.2243
+[15:17:46]   [lgbm 21/30] {'colsample_bytree': 0.3, 'learning_rate': 0.05, 'min_child_samples': 1000, 'num_leaves': 7, 'reg_alpha': 5, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2279
+[15:18:07]   [lgbm 22/30] {'colsample_bytree': 0.5, 'learning_rate': 0.01, 'min_child_samples': 100, 'num_leaves': 7, 'reg_alpha': 1, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2269
+[15:18:28]   [lgbm 23/30] {'colsample_bytree': 0.5, 'learning_rate': 0.01, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 1, 'reg_lambda': 1, 'subsample': 0.7} -> AP 0.2256
+[15:18:50]   [lgbm 24/30] {'colsample_bytree': 0.5, 'learning_rate': 0.01, 'min_child_samples': 300, 'num_leaves': 7, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2267
+[15:19:12]   [lgbm 25/30] {'colsample_bytree': 0.5, 'learning_rate': 0.01, 'min_child_samples': 300, 'num_leaves': 7, 'reg_alpha': 0, 'reg_lambda': 50, 'subsample': 0.9} -> AP 0.2270
+[15:19:31]   [lgbm 26/30] {'colsample_bytree': 0.5, 'learning_rate': 0.01, 'min_child_samples': 1000, 'num_leaves': 15, 'reg_alpha': 5, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2274
+[15:19:44]   [lgbm 27/30] {'colsample_bytree': 0.5, 'learning_rate': 0.02, 'min_child_samples': 100, 'num_leaves': 7, 'reg_alpha': 0, 'reg_lambda': 10, 'subsample': 0.9} -> AP 0.2264
+[15:19:59]   [lgbm 28/30] {'colsample_bytree': 0.5, 'learning_rate': 0.02, 'min_child_samples': 100, 'num_leaves': 15, 'reg_alpha': 1, 'reg_lambda': 50, 'subsample': 0.7} -> AP 0.2242
+[15:20:04]   [lgbm 29/30] {'colsample_bytree': 0.5, 'learning_rate': 0.05, 'min_child_samples': 100, 'num_leaves': 7, 'reg_alpha': 5, 'reg_lambda': 10, 'subsample': 0.7} -> AP 0.2256
+[15:20:12]   [lgbm 30/30] {'colsample_bytree': 0.5, 'learning_rate': 0.05, 'min_child_samples': 300, 'num_leaves': 31, 'reg_alpha': 1, 'reg_lambda': 1, 'subsample': 0.9} -> AP 0.2198
+[15:20:12] OOF training lr_standard (logreg, pos_weight=none, FE=True)
+[15:20:41]   lr_standard: OOF AP 0.2278, AUC 0.7474, fit 24s total
+[15:20:41] OOF training lr_l1 (logreg, pos_weight=none, FE=True)
+[15:23:11]   lr_l1: OOF AP 0.2272, AUC 0.7484, fit 145s total
+[15:23:11] OOF training lr_l2 (logreg, pos_weight=none, FE=True)
+[15:23:37]   lr_l2: OOF AP 0.2283, AUC 0.7485, fit 21s total
+[15:23:37] OOF training lr_l2_w3 (logreg, pos_weight=3.0, FE=True)
+[15:24:08]   lr_l2_w3: OOF AP 0.2281, AUC 0.7485, fit 26s total
+[15:24:08] OOF training lr_l2_balanced (logreg, pos_weight=balanced, FE=True)
+[15:24:33]   lr_l2_balanced: OOF AP 0.2268, AUC 0.7482, fit 20s total
+[15:24:33] OOF training lr_l2_noFE (logreg, pos_weight=none, FE=False)
+[15:24:57]   lr_l2_noFE: OOF AP 0.2242, AUC 0.7463, fit 19s total
+[15:24:57] OOF training rf (rf, pos_weight=none, FE=True)
+[15:27:08]   rf: OOF AP 0.2238, AUC 0.7454, fit 113s total
+[15:27:08] OOF training rf_w3 (rf, pos_weight=3.0, FE=True)
+[15:29:30]   rf_w3: OOF AP 0.2231, AUC 0.7465, fit 122s total
+[15:29:30] OOF training rf_balanced (rf, pos_weight=balanced, FE=True)
+[15:32:05]   rf_balanced: OOF AP 0.2179, AUC 0.7447, fit 135s total
+[15:32:05] OOF training lgbm (lgbm, pos_weight=none, FE=True)
+[15:32:49]   lgbm: OOF AP 0.2453, AUC 0.7601, fit 35s total
+[15:32:49] OOF training lgbm_w3 (lgbm, pos_weight=3.0, FE=True)
+[15:33:28]   lgbm_w3: OOF AP 0.2436, AUC 0.7593, fit 31s total
+[15:33:28] OOF training lgbm_balanced (lgbm, pos_weight=balanced, FE=True)
+[15:33:59]   lgbm_balanced: OOF AP 0.2418, AUC 0.7584, fit 25s total
+[15:33:59] OOF training lgbm_noFE (lgbm, pos_weight=none, FE=False)
+[15:34:32]   lgbm_noFE: OOF AP 0.2346, AUC 0.7524, fit 26s total
+[15:34:53] Stacking: bases=['lr_l2', 'rf', 'lgbm'], meta alpha=1, selected final model = lgbm
+[15:34:56] Calibration for lgbm: selected uncalibrated (cross-fitted Brier 0.06749)
+[15:34:57] Selections frozen -> frozen_selection.json (test set not yet used)
+[15:36:29] Bootstrap (1000 stratified resamples) done
+[15:37:17] === Run complete in 26.2 min ===
+[15:38:33] === Run start: mode=full config=configs/full.yaml ===
+[15:38:35] Data: 307511 rows; partitions train=138379, tune=46127, policy=61502, test=61503
+[15:38:57] Stacking: bases=['lr_l2', 'rf', 'lgbm'], meta alpha=1, selected final model = lgbm
+[15:39:00] Calibration for lgbm: selected uncalibrated (cross-fitted Brier 0.06749)
+[15:39:01] Selections frozen -> frozen_selection.json (test set not yet used)
+[15:41:31] Bootstrap (1000 stratified resamples) done
+[15:42:17] === Run complete in 3.7 min ===

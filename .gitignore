@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/*
+!data/raw/.gitkeep
+outputs/models/
+outputs/predictions/dev/
+outputs/predictions/test_sealed/
+outputs/splits/split_indices.npz
+outputs/quick_mode/
+kaggle.json
+.DS_Store
+outputs_archive/
+# Row-level Kaggle data (labels / raw applicant features) is not redistributed.
+outputs/predictions/test_predictions_all_models.parquet
+outputs/tables/failure_high_confidence_errors_test.csv
+outputs/tables/shap_local_explanations.csv
+outputs/logs/*_stdout.log

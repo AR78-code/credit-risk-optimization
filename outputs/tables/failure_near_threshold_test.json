@@ -1,0 +1,8 @@
+{
+  "threshold": 0.1025,
+  "band": 0.02,
+  "n_near": 8053,
+  "share_of_applicants": 0.1309367022746858,
+  "adverse_rate_near": 0.10319135725816465,
+  "mean_pred_near": 0.10032842656954573
+}

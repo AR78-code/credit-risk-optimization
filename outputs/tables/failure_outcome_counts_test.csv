@@ -1,0 +1,5 @@
+,n
+approved_good(TN),44443
+rejected_good(FP),12095
+rejected_adverse(TP),2962
+approved_adverse(FN),2003

@@ -1,0 +1,198 @@
+{
+  "versions": {
+    "python": "3.13.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "scipy": "1.18.1"
+  },
+  "config": {
+    "mode": "full",
+    "output_dir": "outputs",
+    "raw_dir": "data/raw",
+    "seed": 42,
+    "n_jobs": 8,
+    "sample_size": null,
+    "split": {
+      "test_frac": 0.2,
+      "tune_frac": 0.15,
+      "policy_frac": 0.2,
+      "n_folds": 5
+    },
+    "lgbm_settings": {
+      "max_rounds": 5000,
+      "early_stopping_rounds": 100,
+      "es_fraction": 0.1
+    },
+    "tuning": {
+      "n_folds": 3,
+      "families": {
+        "logreg_l2": {
+          "family": "logreg",
+          "fixed": {
+            "penalty": "l2",
+            "max_iter": 1000
+          },
+          "space": {
+            "alpha": [
+              1,
+              10,
+              100,
+              1000,
+              10000
+            ]
+          }
+        },
+        "logreg_l1": {
+          "family": "logreg",
+          "fixed": {
+            "penalty": "l1",
+            "max_iter": 1000
+          },
+          "space": {
+            "alpha": [
+              3,
+              10,
+              30,
+              100,
+              300
+            ]
+          }
+        },
+        "rf": {
+          "family": "rf",
+          "n_iter": 10,
+          "space": {
+            "n_estimators": [
+              200,
+              500
+            ],
+            "max_depth": [
+              12,
+              20,
+              null
+            ],
+            "min_samples_leaf": [
+              5,
+              10,
+              20,
+              50
+            ],
+            "max_features": [
+              "sqrt",
+              0.15
+            ],
+            "max_samples": [
+              0.5,
+              null
+            ]
+          }
+        },
+        "lgbm": {
+          "family": "lgbm",
+          "n_iter": 30,
+          "fixed": {
+            "subsample_freq": 1
+          },
+          "space": {
+            "learning_rate": [
+              0.01,
+              0.02,
+              0.05
+            ],
+            "num_leaves": [
+              7,
+              15,
+              31
+            ],
+            "min_child_samples": [
+              100,
+              300,
+              1000
+            ],
+            "subsample": [
+              0.7,
+              0.9
+            ],
+            "colsample_bytree": [
+              0.1,
+              0.2,
+              0.3,
+              0.5
+            ],
+            "reg_lambda": [
+              1,
+              10,
+              50
+            ],
+            "reg_alpha": [
+              0,
+              1,
+              5
+            ]
+          }
+        }
+      }
+    },
+    "meta_alphas": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "calibration_folds": 5,
+    "bootstrap": {
+      "n_boot": 1000,
+      "n_boot_dev": 500
+    },
+    "shap_sample": 5000,
+    "failure_min_positives": 50,
+    "near_threshold_band": 0.02,
+    "threshold_grid": {
+      "start": 0.0025,
+      "stop": 0.6,
+      "step": 0.0025
+    },
+    "scenarios": {
+      "A_constant": {
+        "name": "A_constant",
+        "kind": "constant",
+        "gain": 1000,
+        "loss": 9000
+      },
+      "B_proportional": {
+        "name": "B_proportional",
+        "kind": "proportional",
+        "gain_frac": 0.1,
+        "loss_frac": 0.5
+      },
+      "C_fixed_collection_cost": {
+        "name": "C_fixed_collection_cost",
+        "kind": "proportional_fixed_cost",
+        "gain_frac": 0.1,
+        "loss_frac": 0.5,
+        "fixed_cost": 20000
+      }
+    },
+    "sensitivity": {
+      "gain_fracs": [
+        0.05,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "loss_fracs": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    }
+  }
+}
